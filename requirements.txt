@@ -1,0 +1,5 @@
+# SysPulse & GitGuard harici bir Python paketi gerektirmez.
+# Tamamen Python 3 standart kütüphanesi ile çalışır.
+#
+# Hedef Ubuntu/Debian ortamında sistem araçları eksikse şu komutla kurulabilir:
+#   sudo apt update && sudo apt install -y htop iotop procps util-linux systemd git
