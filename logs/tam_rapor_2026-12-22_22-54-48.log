@@ -1,0 +1,364 @@
+================================================================================================
+  SysPulse & GitGuard — Tam Sistem ve Git Analiz Raporu
+  SysPulse & GitGuard v1.0.0  |  Zaman: 2026-12-22 22:54:48
+================================================================================================
+  [Sistem Bağlamı]
+  +-------------------+------------------------------+
+  | Sistem Özelliği   | Değer                        |
+  +===================+==============================+
+  | Sunucu (Hostname) | fikret-arda-konya-VirtualBox |
+  | İşletim Sistemi   | Ubuntu 26.04.1 LTS           |
+  | Çekirdek (Kernel) | 7.0.0-48-generic             |
+  | Kullanıcı / Yetki | root (sudo)                  |
+  +-------------------+------------------------------+
+
+  [Genel Durum Özeti]
+  +----------+-----------------------------------------+------------+------------------------------------------+
+  | Kategori | Modül                                   | Durum      | Özet                                     |
+  +==========+=========================================+============+==========================================+
+  | SysPulse | Çekirdek Günlük Analizi (dmesg)         | [UYARI]    | Toplam 15 çekirdek uyarı/hata satırı ... |
+  | SysPulse | Systemd Günlük Analizi (journalctl)     | [UYARI]    | Mevcut açılışta 4 hata kaydı, 30 uyar... |
+  | SysPulse | Süreç ve Kaynak Analizi (htop / ps)     | [BAŞARILI] | htop: kurulu | CPU çekirdeği: 4 | Yük... |
+  | SysPulse | Sanal Bellek ve CPU Analizi (vmstat)    | [BAŞARILI] | Anlık ortalama CPU boşta: %97, I/O be... |
+  | SysPulse | Disk G/Ç Analizi (iotop)                | [BAŞARILI] | iotop analizi tamamlandı; ölçüm anınd... |
+  | GitGuard | Git Dal (Branch) ve Çalışma Ağacı An... | [UYARI]    | Depo: syspulse_gitguard | Aktif dal: ... |
+  | GitGuard | Git Commit Geçmişi Analizi              | [BAŞARILI] | Aktif dalda toplam 3 commit (son 7 gü... |
+  | GitGuard | Git Birleştirme (Merge) ve Çakışma A... | [BAŞARILI] | Toplam 0 merge commit bulundu | Devam... |
+  +----------+-----------------------------------------+------------+------------------------------------------+
+
+------------------------------------------------------------------------------------------------
+  1. SysPulse — Çekirdek Günlük Analizi (dmesg)  [UYARI]
+------------------------------------------------------------------------------------------------
+  Özet  : Toplam 15 çekirdek uyarı/hata satırı incelendi; 4 hata ve 0 uyarı bulundu.
+  Komut : dmesg -T --level=emerg,alert,crit,err,warn
+
+  [Temel Metrikler]
+  +--------------------------------+----------+
+  | Metrik                         | Değer    |
+  +================================+==========+
+  | İncelenen Satır                | 15       |
+  | Hata / Kritik Kayıt            | 4        |
+  | Uyarı Kaydı                    | 0        |
+  | VirtualBox / Sanallaştırma İzi | 1        |
+  | Çalışma Süresi                 | 0.008 sn |
+  +--------------------------------+----------+
+
+  [Uyarılar]
+    ! Çekirdek günlüğünde 4 adet hata/kritik düzeyinde kayıt tespit edildi.
+
+  [Öne Çıkan Çekirdek Kayıtları (Son Kayıtlar)]
+  +---+--------------------------------------------------------------------------------------------------------+
+  | # | Çekirdek Mesajı                                                                                        |
+  +===+========================================================================================================+
+  | 1 | [Tue Dec 22 20:16:16 2026] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended... |
+  | 2 | [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsu... |
+  | 3 | [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.     |
+  | 4 | [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics... |
+  +---+--------------------------------------------------------------------------------------------------------+
+
+  [Ham Çıktı Özetleri]
+  --- dmesg çıktısı (son 25 satır) ---
+    [Tue Dec 22 20:16:16 2026] CPA detected W^X violation: 8000000000000123 -> 0000000000000123 range: 0xffffffffc0200000 - 0xffffffffc0200fff PFN 100a00
+    [Tue Dec 22 20:16:16 2026] APIC calibration not consistent with PM-Timer: 125ms instead of 100ms
+    [Tue Dec 22 20:16:16 2026] mtrr: your CPUs had inconsistent variable MTRR settings
+    [Tue Dec 22 20:16:16 2026] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+    [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+    [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+    [Tue Dec 22 20:16:20 2026] vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+    [Tue Dec 22 20:16:21 2026] kauditd_printk_skb: 154 callbacks suppressed
+    [Tue Dec 22 20:16:38 2026] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1085453998 wd_nsec: 1085453719
+    [Tue Dec 22 20:16:53 2026] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 3236515576 wd_nsec: 3236514823
+    [Tue Dec 22 20:19:10 2026] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 17274199969 wd_nsec: 17274195836
+    [Tue Dec 22 20:22:02 2026] kauditd_printk_skb: 78 callbacks suppressed
+    [Tue Dec 22 21:54:23 2026] kauditd_printk_skb: 4 callbacks suppressed
+    [Tue Dec 22 21:59:23 2026] kauditd_printk_skb: 4 callbacks suppressed
+    [Tue Dec 22 22:06:51 2026] kauditd_printk_skb: 4 callbacks suppressed
+
+------------------------------------------------------------------------------------------------
+  2. SysPulse — Systemd Günlük Analizi (journalctl)  [UYARI]
+------------------------------------------------------------------------------------------------
+  Özet  : Mevcut açılışta 4 hata kaydı, 30 uyarı kaydı ve 0 başarısız servis tespit edildi.
+  Komut : journalctl -b -p err..emerg --no-pager -n 50
+
+  [Temel Metrikler]
+  +--------------------------------+-------+
+  | Metrik                         | Değer |
+  +================================+=======+
+  | Hata/Kritik Kayıt (err..emerg) | 4     |
+  | Uyarı Kaydı (warning)          | 30    |
+  | Başarısız Systemd Servisi      | 0     |
+  | Görünürlük                     | Tam   |
+  +--------------------------------+-------+
+
+  [Uyarılar]
+    ! Mevcut açılışta 4 adet hata/kritik (err..emerg) kaydı bulundu.
+
+  [Öneriler / Çözüm]
+    * Hata üreten servisleri incelemek için: journalctl -u <servis_adı> -b
+
+  [En Çok Hata Üreten Servisler / Bileşenler]
+  +------------------+-------------+
+  | Servis / Bileşen | Hata Sayısı |
+  +==================+=============+
+  | kernel           | 3           |
+  | gdm-autologin]   | 1           |
+  +------------------+-------------+
+
+  [Son Hata Kayıtları (err..emerg)]
+  +---+--------------------------------------------------------------------------------------------------------+
+  | # | Günlük Satırı                                                                                          |
+  +===+========================================================================================================+
+  | 1 | Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seem... |
+  | 2 | Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This config... |
+  | 3 | Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please swit... |
+  | 4 | Dec 22 20:16:20 fikret-arda-konya-VirtualBox gdm-autologin][1513]: gkr-pam: couldn't unlock the log... |
+  +---+--------------------------------------------------------------------------------------------------------+
+
+  [Ham Çıktı Özetleri]
+  --- journalctl -b -p err..emerg (son 20 satır) ---
+    Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+    Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+    Dec 22 20:16:18 fikret-arda-konya-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+    Dec 22 20:16:20 fikret-arda-konya-VirtualBox gdm-autologin][1513]: gkr-pam: couldn't unlock the login keyring.
+
+------------------------------------------------------------------------------------------------
+  3. SysPulse — Süreç ve Kaynak Analizi (htop / ps)  [BAŞARILI]
+------------------------------------------------------------------------------------------------
+  Özet  : htop: kurulu | CPU çekirdeği: 4 | Yük: 0.10, 0.52, 0.51 (1dk, 5dk, 15dk) | RAM: 3.15 GiB / 7.25 GiB (%43.4 kullanımda).
+  Komut : htop --version + ps -eo pid,user,%cpu,%mem,stat,comm
+
+  [Temel Metrikler]
+  +-------------------------+----------------------------------------+
+  | Metrik                  | Değer                                  |
+  +=========================+========================================+
+  | htop Durumu             | htop 3.4.1                             |
+  | CPU Çekirdek Sayısı     | 4                                      |
+  | Load Average            | 0.10, 0.52, 0.51 (1dk, 5dk, 15dk)      |
+  | Çalışma Süresi (Uptime) | 2 saat 38 dk                           |
+  | Bellek (RAM)            | 3.15 GiB / 7.25 GiB (%43.4 kullanımda) |
+  | Swap Kullanımı          | 0.0 MiB / 4.00 GiB (%0.0)              |
+  +-------------------------+----------------------------------------+
+
+  [En Çok CPU Tüketen İlk 10 Süreç]
+  +------+-----------+------+------+-------+--------------------------------------+
+  | PID  | Kullanıcı | %CPU | %MEM | Durum | Komut                                |
+  +======+===========+======+======+=======+======================================+
+  | 6710 | fikret-+  | 10.1 | 13.3 | Sl    | firefox                              |
+  | 1850 | fikret-+  | 4.2  | 8.6  | Ssl   | gnome-shell                          |
+  | 7417 | fikret-+  | 2.5  | 8.1  | Sl    | Isolated Web Co                      |
+  | 9022 | fikret-+  | 1.4  | 9.5  | Sl    | Isolated Web Co                      |
+  | 2849 | fikret-+  | 0.5  | 5.1  | Sl    | ptyxis                               |
+  | 5254 | fikret-+  | 0.3  | 2.9  | Sl    | bijiben                              |
+  | 6880 | fikret-+  | 0.1  | 2.5  | Sl    | Privileged Cont                      |
+  | 9016 | fikret-+  | 0.1  | 1.6  | Sl    | Isolated Servic                      |
+  | 9175 | root      | 0.1  | 0.0  | I     | kworker/u17:2-events_power_efficient |
+  | 9440 | root      | 0.1  | 0.0  | I     | kworker/u18:3-events_unbound         |
+  +------+-----------+------+------+-------+--------------------------------------+
+
+  [En Çok Bellek (RAM) Tüketen İlk 10 Süreç]
+  +------+-----------+------+------+-------+-----------------+
+  | PID  | Kullanıcı | %CPU | %MEM | Durum | Komut           |
+  +======+===========+======+======+=======+=================+
+  | 6710 | fikret-+  | 10.1 | 13.3 | Sl    | firefox         |
+  | 9022 | fikret-+  | 1.4  | 9.5  | Sl    | Isolated Web Co |
+  | 1850 | fikret-+  | 4.2  | 8.6  | Ssl   | gnome-shell     |
+  | 7417 | fikret-+  | 2.5  | 8.1  | Sl    | Isolated Web Co |
+  | 2849 | fikret-+  | 0.5  | 5.1  | Sl    | ptyxis          |
+  | 5254 | fikret-+  | 0.3  | 2.9  | Sl    | bijiben         |
+  | 6880 | fikret-+  | 0.1  | 2.5  | Sl    | Privileged Cont |
+  | 9016 | fikret-+  | 0.1  | 1.6  | Sl    | Isolated Servic |
+  | 2979 | fikret-+  | 0.0  | 1.5  | Sl    | mutter-x11-fram |
+  | 7082 | fikret-+  | 0.0  | 1.5  | Sl    | WebExtensions   |
+  +------+-----------+------+------+-------+-----------------+
+
+  [Ham Çıktı Özetleri]
+  --- En yoğun süreçler (ps --sort=-%cpu) ---
+        PID USER     %CPU %MEM STAT COMMAND
+       6710 fikret-+ 10.1 13.3 Sl   firefox
+       1850 fikret-+  4.2  8.6 Ssl  gnome-shell
+       7417 fikret-+  2.5  8.1 Sl   Isolated Web Co
+       9022 fikret-+  1.4  9.5 Sl   Isolated Web Co
+       2849 fikret-+  0.5  5.1 Sl   ptyxis
+       5254 fikret-+  0.3  2.9 Sl   bijiben
+       6880 fikret-+  0.1  2.5 Sl   Privileged Cont
+       9016 fikret-+  0.1  1.6 Sl   Isolated Servic
+       9175 root      0.1  0.0 I    kworker/u17:2-events_power_efficient
+       9440 root      0.1  0.0 I    kworker/u18:3-events_unbound
+       8445 root      0.1  0.0 I    kworker/u17:0-events_unbound
+      11323 root      0.0  0.0 I    kworker/1:0-events
+      12178 root      0.0  0.0 I    kworker/1:2-mm_percpu_wq
+       7699 root      0.0  0.0 I    kworker/u18:1-events_unbound
+      12268 root      0.0  0.2 S+   python3
+    ... (243 satır kısaltıldı)
+  --- top -b -n 1 sistem özeti (ilk 15 satır) ---
+    top - 22:54:41 up  2:38,  1 user,  load average: 0.10, 0.52, 0.51
+    Tasks: 258 total,   1 running, 256 sleeping,   0 stopped,   1 zombie
+    %Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 98.5 id,  1.5 wa,  0.0 hi,  0.0 si,  0.0 st
+    MiB Mem :   7424.0 total,    780.9 free,   3222.0 used,   3301.0 buff/cache
+    MiB Swap:   4096.0 total,   4096.0 free,      0.0 used.   4202.0 avail Mem
+        PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+          1 root      20   0   25292  16668  11660 S   0.0   0.2   0:01.44 systemd
+          2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
+          3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+          4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+          5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+          6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+          7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+          8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+         10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+    ... (249 satır kısaltıldı)
+
+------------------------------------------------------------------------------------------------
+  4. SysPulse — Sanal Bellek ve CPU Analizi (vmstat)  [BAŞARILI]
+------------------------------------------------------------------------------------------------
+  Özet  : Anlık ortalama CPU boşta: %97, I/O bekleme: %0, swap trafiği: 0/0 KB/sn.
+  Komut : vmstat 1 3
+
+  [Temel Metrikler]
+  +----------------------------------+------------------------+
+  | Metrik                           | Değer                  |
+  +==================================+========================+
+  | Çalışabilir Süreç (r)            | 0.5 (CPU çekirdeği: 4) |
+  | I/O Bekleyen Süreç (b)           | 0.0                    |
+  | Boş Bellek (free)                | 780.5 MiB              |
+  | Önbellek (cache)                 | 3.17 GiB               |
+  | Swap Giriş/Çıkış (si/so)         | 0.0 / 0.0 KB/sn        |
+  | CPU Dağılımı (us / sy / id / wa) | %1 / %2 / %97 / %0     |
+  | Context Switch (cs)              | 3529 /sn               |
+  | Host Çalınan CPU (st)            | %0                     |
+  +----------------------------------+------------------------+
+
+  [vmstat Ölçüm Örnekleri (1 sn aralıklı)]
+  +-----------------------+---+---+------+--------+---------+----+----+-----+-----+------+----+----+----+----+
+  | Örnek                 | r | b | swpd | free   | cache   | si | so | bi  | bo  | cs   | us | sy | id | wa |
+  +=======================+===+===+======+========+=========+====+====+=====+=====+======+====+====+====+====+
+  | Örnek 1 (Açılış Ort.) | 5 | 0 | 0    | 799632 | 3321572 | 0  | 0  | 265 | 149 | 3    | 1  | 1  | 98 | 0  |
+  | Örnek 2               | 1 | 0 | 0    | 799252 | 3321820 | 0  | 0  | 0   | 168 | 3761 | 1  | 1  | 98 | 0  |
+  | Örnek 3               | 0 | 0 | 0    | 799252 | 3321820 | 0  | 0  | 0   | 124 | 3297 | 1  | 2  | 96 | 0  |
+  +-----------------------+---+---+------+--------+---------+----+----+-----+-----+------+----+----+----+----+
+
+  [Ham Çıktı Özetleri]
+  --- vmstat 1 3 çıktısı ---
+    procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+     r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+     5  0      0 799632  58640 3321572    0    0   265   149 1126    3  1  1 98  0  0  0
+     1  0      0 799252  58640 3321820    0    0     0   168 3182 3761  1  1 98  0  0  0
+     0  0      0 799252  58664 3321820    0    0     0   124 3418 3297  1  2 96  0  0  0
+
+------------------------------------------------------------------------------------------------
+  5. SysPulse — Disk G/Ç Analizi (iotop)  [BAŞARILI]
+------------------------------------------------------------------------------------------------
+  Özet  : iotop analizi tamamlandı; ölçüm anında yoğun aktif disk G/Ç yapan süreç gözlenmedi.
+  Komut : iotop -b -n 2 -o -qqq
+
+  [Temel Metrikler]
+  +-------------------------+----------+
+  | Metrik                  | Değer    |
+  +=========================+==========+
+  | Aktif G/Ç Süreci Sayısı | 0        |
+  | Çalışma Süresi          | 1.087 sn |
+  +-------------------------+----------+
+
+  [Aktif Disk G/Ç Yapan Süreçler (iotop)]
+  (Ölçüm anında aktif disk G/Ç yapan süreç kaydedilmedi.)
+
+  [Ham Çıktı Özetleri]
+  --- iotop çıktısı (son 20 satır) ---
+    (Çıktı boş)
+
+------------------------------------------------------------------------------------------------
+  6. GitGuard — Git Dal (Branch) ve Çalışma Ağacı Analizi  [UYARI]
+------------------------------------------------------------------------------------------------
+  Özet  : Depo: syspulse_gitguard | Aktif dal: main | Yerel dal: 0, Uzak dal: 1 | Değişiklik: 1 dosya.
+  Komut : git branch / git for-each-ref / git status -s
+
+  [Temel Metrikler]
+  +--------------------+---------------------------------------------------------------------------------------+
+  | Metrik             | Değer                                                                                 |
+  +====================+=======================================================================================+
+  | Depo Yolu          | /home/fikret-arda-konya/syspulse_gitguard                                             |
+  | Aktif Dal          | main                                                                                  |
+  | Yerel Dal Sayısı   | 0                                                                                     |
+  | Uzak Dal Sayısı    | 1                                                                                     |
+  | Uzak Depo (Remote) | origin (https://github.com/FKRT123/syspulse_gitguard.git), İsletim_sistemleri (htt... |
+  | Upstream Durumu    | 0 ileri (ahead), 0 geri (behind)                                                      |
+  | Çalışma Dizini     | 0 staged / 1 değiştirilmiş / 0 izlenmeyen                                             |
+  +--------------------+---------------------------------------------------------------------------------------+
+
+  [Uyarılar]
+    ! Çalışma dizini temiz değil: 0 staged, 1 değiştirilmiş, 0 izlenmeyen dosya var.
+
+  [Yerel Dallar (Branches)]
+  (Yerel dal bulunamadı (henüz commit yapılmamış olabilir).)
+
+  [Uzak Dallar (Remote Branches)]
+  +---+-------------+
+  | # | Uzak Dal    |
+  +===+=============+
+  | 1 | origin/main |
+  +---+-------------+
+
+  [Ham Çıktı Özetleri]
+  --- git status -s (ilk 20 kayıt) ---
+     ? syspulse_gitguard/syspulse_gitguard
+
+------------------------------------------------------------------------------------------------
+  7. GitGuard — Git Commit Geçmişi Analizi  [BAŞARILI]
+------------------------------------------------------------------------------------------------
+  Özet  : Aktif dalda toplam 3 commit (son 7 günde 3) ve 2 farklı yazar tespit edildi.
+  Komut : git log --oneline --graph -n 10 / git shortlog -sn HEAD
+
+  [Temel Metrikler]
+  +------------------------------+-----------------------------------------------------+
+  | Metrik                       | Değer                                               |
+  +==============================+=====================================================+
+  | Depo Yolu                    | /home/fikret-arda-konya/syspulse_gitguard           |
+  | Toplam Commit (HEAD)         | 3                                                   |
+  | Son 7 Gündeki Commit         | 3                                                   |
+  | Katkıda Bulunan Yazar Sayısı | 2                                                   |
+  | Son Commit                   | 6d5dbc6 (2026-12-22) - Fikret tarafindan duzenlendi |
+  +------------------------------+-----------------------------------------------------+
+
+  [Son 3 Commit Kaydı]
+  +---------+-------------------+------------+-----------------------------------------------------------------+
+  | Hash    | Yazar             | Tarih      | Mesaj                                                           |
+  +=========+===================+============+=================================================================+
+  | 6d5dbc6 | Fikret Arda Konya | 2026-12-22 | Fikret tarafindan duzenlendi                                    |
+  | 025b800 | FKRT123           | 2026-12-19 | feat: add standalone interactive demo_lab.py for Group 10 li... |
+  | f9a7c02 | FKRT123           | 2026-12-19 | Ilk yukleme: syspulse_gitguard projesi                          |
+  +---------+-------------------+------------+-----------------------------------------------------------------+
+
+  [Yazar Bazlı Commit Dağılımı]
+  +-------------------+---------------+
+  | Yazar             | Commit Sayısı |
+  +===================+===============+
+  | FKRT123           | 2             |
+  | Fikret Arda Konya | 1             |
+  +-------------------+---------------+
+
+  [Ham Çıktı Özetleri]
+  --- git log --oneline --graph -n 10 ---
+    * 6d5dbc6 (HEAD -> main, origin/main, origin/HEAD) Fikret tarafindan duzenlendi
+    * 025b800 (enes) feat: add standalone interactive demo_lab.py for Group 10 live demo
+    * f9a7c02 Ilk yukleme: syspulse_gitguard projesi
+
+------------------------------------------------------------------------------------------------
+  8. GitGuard — Git Birleştirme (Merge) ve Çakışma Analizi  [BAŞARILI]
+------------------------------------------------------------------------------------------------
+  Özet  : Toplam 0 merge commit bulundu | Devam eden merge: Hayır | Çakışan dosya: 0 | Birleştirilmemiş dal: 0.
+  Komut : git log --merges -n10 / git branch --no-merged / git diff --diff-filter=U
+
+  [Temel Metrikler]
+  +----------------------------+-------------------------------------------+
+  | Metrik                     | Değer                                     |
+  +============================+===========================================+
+  | Depo Yolu                  | /home/fikret-arda-konya/syspulse_gitguard |
+  | Toplam Merge Commit        | 0                                         |
+  | Devam Eden Merge           | Hayır                                     |
+  | Çakışan Dosya Sayısı       | 0                                         |
+  | Birleştirilmiş Yerel Dal   | 0                                         |
+  | Birleştirilmemiş Yerel Dal | 0                                         |
+  +----------------------------+-------------------------------------------+
+
+  [Son 0 Merge Commit Kaydı]
+  (Aktif dalda merge commit kaydı bulunamadı (fast-forward veya lineer geçmiş).)
